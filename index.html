@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPILAS – Epilare cu Laser & Remodelare Corporală în Chișinău</title>
+<meta name="description" content="Epilare cu laser MEDICTUS ICE și masaj remodelant în Chișinău. Peste 10 ani de experiență. Programează-te: 069154599.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0E;
+  --gold:#C5A059;
+  --rose:#E6C5B8;
+  --white:#FFFFFF;
+  --gray:#A1A1AA;
+  --line:rgba(255,255,255,.1);
+  --glass:rgba(255,255,255,.04);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--gray);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--white);line-height:1.1;letter-spacing:.01em}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+h3{font-size:1.6rem}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+section{padding:clamp(72px,10vw,130px) 0;position:relative}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.28}
+.b1{width:520px;height:520px;background:var(--gold);top:-140px;left:-120px;animation:d1 26s ease-in-out infinite alternate}
+.b2{width:460px;height:460px;background:var(--rose);top:38%;right:-160px;opacity:.16;animation:d2 32s ease-in-out infinite alternate}
+.b3{width:420px;height:420px;background:var(--gold);bottom:-160px;left:25%;opacity:.14;animation:d1 38s ease-in-out infinite alternate-reverse}
+@keyframes d1{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes d2{to{transform:translate(-140px,-80px) scale(.9)}}
+
+/* glass */
+.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:20px}
+
+/* buttons with laser sweep */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.8rem;border-radius:999px;font-weight:500;font-size:.95rem;letter-spacing:.02em;transition:transform .3s,box-shadow .3s,background .3s;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease;z-index:-1}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--rose),var(--gold));color:var(--bg);box-shadow:0 0 0 rgba(197,160,89,0)}
+.btn-primary:hover{box-shadow:0 8px 40px rgba(197,160,89,.45)}
+.btn-ghost{border:1px solid rgba(230,197,184,.45);color:var(--rose)}
+.btn-ghost:hover{background:rgba(230,197,184,.08)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,14,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.9rem;font-weight:600;letter-spacing:.28em;background:linear-gradient(110deg,var(--rose),var(--gold) 50%,var(--rose));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:metal 8s linear infinite}
+@keyframes metal{to{background-position:200% center}}
+.links{display:flex;gap:1.8rem;font-size:.9rem}
+.links a{color:var(--gray);transition:color .25s}
+.links a:hover{color:var(--rose)}
+.nav-r{display:flex;align-items:center;gap:.9rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{padding:.25rem .7rem;border-radius:999px;font-size:.8rem;color:var(--gray)}
+.lang button[aria-pressed="true"]{background:rgba(230,197,184,.18);color:var(--rose)}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--white);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.nav .btn{padding:.65rem 1.3rem;font-size:.85rem}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:130px;overflow:hidden}
+.scan{position:absolute;left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,var(--rose),transparent);box-shadow:0 0 24px 2px rgba(230,197,184,.7);opacity:0;will-change:top,opacity;animation:scan 14s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes scan{0%{top:10%;opacity:0}8%{opacity:.9}35%{top:92%;opacity:.9}43%{top:92%;opacity:0}100%{top:92%;opacity:0}}
+.hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);margin-bottom:1.6rem;font-weight:400}
+.hero p.sub{font-size:1.1rem;max-width:34em;margin-bottom:2.2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem}
+.hero-card{padding:2rem}
+.hero-card h3{font-size:1.4rem;margin-bottom:1.2rem}
+.badge{display:flex;align-items:center;gap:.85rem;padding:.8rem 0;border-top:1px solid var(--line);color:var(--white);font-size:.95rem}
+.badge:first-of-type{border-top:0}
+.badge svg{flex:none;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.hero-card .btn{width:100%}
+
+/* section head */
+.head{max-width:640px;margin-bottom:3rem}
+.head p{margin-top:1rem}
+
+/* pricing */
+.tabs{display:inline-flex;padding:5px;gap:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:1.6rem;background:var(--glass)}
+.tab{padding:.7rem 1.4rem;border-radius:999px;font-size:.92rem;color:var(--gray);transition:.3s}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--rose),var(--gold));color:var(--bg);font-weight:500}
+.sub-tabs{display:flex;gap:1.4rem;margin-bottom:1.4rem}
+.sub-tabs button{padding:.3rem 0;color:var(--gray);border-bottom:1px solid transparent}
+.sub-tabs button[aria-pressed="true"]{color:var(--rose);border-color:var(--rose)}
+.zones{display:grid;grid-template-columns:repeat(2,1fr);column-gap:4rem}
+.zone{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);color:var(--white)}
+.zone .nm{font-size:1.05rem}
+.zone .p{color:var(--rose);font-size:1rem;white-space:nowrap;font-weight:400}
+.price-cta{margin-top:2.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.price-cta p{font-size:.92rem}
+.price-cta a.tel{color:var(--rose);border-bottom:1px solid rgba(230,197,184,.4)}
+
+/* tech */
+.tech-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem;align-items:center}
+.tech-title{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:.06em;background:linear-gradient(110deg,var(--white),var(--rose) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1.2rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.fcard{padding:1.5rem;min-height:170px;cursor:default;transition:.35s;text-align:left;display:block;width:100%}
+.fcard h3{font-size:1.35rem;margin-bottom:.6rem}
+.fcard p{font-size:.92rem;line-height:1.6}
+.fcard:hover,.fcard:focus-visible{transform:translateY(-6px);border-color:rgba(230,197,184,.5);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 40px rgba(197,160,89,.12)}
+
+/* stats / reviews */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:4rem}
+.stat{padding:2rem 1.5rem;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4rem);color:var(--rose);line-height:1}
+.stat span{font-size:.9rem}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:5rem}
+.ph{aspect-ratio:3/4;border:1px dashed rgba(230,197,184,.35);border-radius:20px;background:var(--glass);display:grid;place-items:center;color:var(--gray);font-family:var(--serif);font-size:1.4rem}
+.rev{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.rcard{flex:0 0 min(380px,85%);scroll-snap-align:start;padding:1.8rem}
+.rcard .stars{color:var(--gold);letter-spacing:.2em;margin-bottom:.8rem}
+.rcard p{color:var(--white);font-family:var(--serif);font-size:1.25rem;line-height:1.5;margin-bottom:1rem}
+.rcard span{font-size:.85rem}
+
+/* about */
+.about p{max-width:760px}
+.about p{font-size:1.1rem;margin-top:1.2rem}
+
+/* locations */
+.loc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.loc{padding:2.4rem 2.2rem;display:block}
+.loc .pin{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-bottom:1.2rem}
+.loc h3{margin-bottom:.2rem;font-size:1.9rem}
+.loc .row{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
+.f-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-bottom:2.5rem}
+.f-grid .logo{display:inline-block;margin-bottom:.6rem}
+.f-grid a:hover{color:var(--rose)}
+.ig{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;padding:.6rem 1.1rem;border:1px solid rgba(230,197,184,.45);border-radius:999px;color:var(--rose);justify-self:start;transition:background .3s,border-color .3s}
+.ig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ig:hover{background:rgba(230,197,184,.1);border-color:var(--rose)}
+.f-col{font-size:.92rem;display:grid;gap:.3rem;align-content:start}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;border-top:1px solid var(--line);padding-top:1.5rem}
+.legal div{display:flex;gap:1.4rem;flex-wrap:wrap}
+.lnk{font-size:inherit;color:var(--gray);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.25);transition:color .25s}
+.lnk:hover{color:var(--rose)}
+.lg-ov{position:fixed;inset:0;z-index:100;background:rgba(5,5,7,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem}
+.lg-ov.open{display:flex}
+.lg{width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;background:rgba(18,18,22,.94);animation:lgpop .35s ease}
+@keyframes lgpop{from{transform:translateY(16px);opacity:0}}
+.lg-h{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.6rem 1.8rem 1rem;border-bottom:1px solid var(--line)}
+.lg-h h3{font-size:1.8rem}
+.lg-h small{display:block;font-size:.8rem;margin-top:.3rem}
+.lg-x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem;line-height:1;color:var(--white)}
+.lg-b{overflow:auto;padding:1.2rem 1.8rem 1.8rem;font-size:.95rem;line-height:1.7;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.lg-b h4{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--white);margin:1.5rem 0 .4rem}
+.lg-b p{margin-bottom:.6rem}
+.lg-b ul{margin:.3rem 0 .8rem 1.2rem}
+.lg-b li{margin-bottom:.25rem}
+.lg-b a{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.lg-h,.lg-b{padding-left:1.2rem;padding-right:1.2rem}.lg-h h3{font-size:1.5rem}}
+
+.callalt{text-align:center;font-size:.85rem;margin-top:1.1rem}
+.callalt a{color:var(--rose)}
+
+
+@media(max-width:960px){
+  .links{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,11,14,.96);backdrop-filter:blur(16px);padding:.5rem 4%;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
+  .links.open{transform:none}
+  .links a{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .burger{display:flex}
+  .nav .btn{display:none}
+  .hero-grid,.tech-grid,.loc-grid{grid-template-columns:1fr}
+  .ph-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:560px){
+  .zones,.cards,.stats{grid-template-columns:1fr}
+  .ph-grid{grid-template-columns:repeat(2,1fr)!important}
+  .hero{padding-top:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="EPILAS">EPILAS</a>
+    <nav class="links" id="links" aria-label="Meniu">
+      <a href="#preturi" data-i18n="n_serv">Servicii</a>
+      <a href="#echipament" data-i18n="n_tech">Echipament</a>
+      <a href="#fotografii" data-i18n="n_photo">Fotografii</a>
+      <a href="#reviews" data-i18n="n_rev">Recenzii</a>
+      <a href="#despre" data-i18n="n_about">Despre Noi</a>
+      <a href="#locatii" data-i18n="n_loc">Locații</a>
+    </nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="ro" aria-pressed="true">RO</button>
+        <button data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn-primary" href="tel:+37369154599" data-i18n="n_cta">Programează-te</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 data-i18n="h_title">Piele Perfect Fină. Fără Compromisuri.</h1>
+      <p class="sub" data-i18n="h_sub">Epilare cu Laser MEDICTUS ICE & Remodelare Corporală în Chișinău. Peste 10 ani de excelență și mii de paciente fericite.</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="#preturi" data-i18n="h_b2">Vezi Lista de Prețuri</a>
+      </div>
+    </div>
+    <aside class="glass hero-card">
+      <h3 data-i18n="h_card">De ce EPILAS</h3>
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="h_t1">Rezultat Garantat</span></div>
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg><span data-i18n="h_t2">Echipament Medictus Ice</span></div>
+      <div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="h_t3">Peste 10 Ani Experiență</span></div>
+      <div style="height:1.2rem"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="preturi">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="p_title">Prețuri</h2>
+      <p data-i18n="p_intro">Prețul final se confirmă la consultație.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-cat="laser" data-i18n="p_t1">Epilare laser</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="massage" data-i18n="p_t2">Masaj remodelant</button>
+    </div>
+    <div class="sub-tabs" id="gender">
+      <button data-g="f" aria-pressed="true" data-i18n="p_f">Femei</button>
+      <button data-g="m" aria-pressed="false" data-i18n="p_m">Bărbați</button>
+    </div>
+    <div class="zones" id="zones"></div>
+    <div class="price-cta">
+      <a class="btn btn-primary" href="tel:+37369154599" data-i18n="p_call">Sună pentru programare</a>
+    </div>
+  </div>
+</section>
+
+<section id="echipament">
+  <div class="wrap tech-grid">
+    <div>
+      <h2 class="tech-title">MEDICTUS ICE</h2>
+      <p data-i18n="t_sub">Epilare definitivă cu răcire instantanee, pentru un tratament fără durere.</p>
+    </div>
+    <div class="cards">
+      <button class="glass fcard"><h3 data-i18n="t1h">Răcire ultra-rapidă</h3><p data-i18n="t1p">Pielea este răcită în timpul fiecărui impuls, pentru confort maxim și fără durere.</p></button>
+      <button class="glass fcard"><h3 data-i18n="t2h">Pentru toate tipurile de piele</h3><p data-i18n="t2p">Parametrii se adaptează pielii tale încă de la consultație.</p></button>
+      <button class="glass fcard"><h3 data-i18n="t3h">Rezultate din prima ședință</h3><p data-i18n="t3p">Părul devine vizibil mai rar încă după prima ședință.</p></button>
+      <button class="glass fcard"><h3 data-i18n="t4h">Igienă și siguranță</h3><p data-i18n="t4p">Fiecare cabinet este curățat și dezinfectat înainte de următoarea cliantă.</p></button>
+    </div>
+  </div>
+</section>
+
+<section id="recenzii">
+  <div class="wrap">
+    <div class="stats">
+      <div class="glass stat"><b data-count="10" data-suffix="+">10+</b><span data-i18n="s1">Ani de activitate</span></div>
+      <div class="glass stat"><b data-count="5000" data-suffix="+">5.000+</b><span data-i18n="s2">Cliente mulțumite</span></div>
+      <div class="glass stat"><b data-count="2" data-suffix="">2</b><span data-i18n="s3">Locații în Chișinău</span></div>
+    </div>
+    <div class="head" id="fotografii"><h2 data-i18n="ph_title">Fotografii</h2></div>
+    <div class="ph-grid">
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+      <div class="ph" role="img" aria-label="Photo"><span>Photo</span></div>
+    </div>
+    <div class="head" id="reviews"><h2 data-i18n="r_title">Recenzii</h2></div>
+    <div class="rev" tabindex="0" aria-label="Recenzii">
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r1">Aproape nu am simțit nimic, iar după câteva ședințe diferența se vede clar.</p><span>Elena</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r2">Cabinet curat, program la timp și explicații pe înțelesul meu. Revin cu plăcere.</p><span>Alina</span></figure>
+      <figure class="glass rcard"><div class="stars" aria-label="5/5">★★★★★</div><p data-i18n="r3">Masajul remodelant m-a ajutat să mă relaxez și m-am simțit mai ușoară după fiecare ședință.</p><span>Maria</span></figure>
+    </div>
+  </div>
+</section>
+
+<section id="despre">
+  <div class="wrap about">
+    <h2 data-i18n="a_title">Despre Noi</h2>
+    <p data-i18n="a_p1">De peste 10 ani, EPILAS are grijă de frumusețea pielii în Chișinău. Lucrăm cu echipament MEDICTUS ICE și punem accent pe confortul tău: consultație, parametri aleși pentru tine și un tratament fără durere.</p>
+    <p data-i18n="a_p2">Te așteptăm zilnic, în două locații comode din centrul orașului.</p>
+  </div>
+</section>
+
+<section id="locatii">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="l_title">Locații</h2></div>
+    <div class="loc-grid">
+      <article class="glass loc">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+        <h3>Grand Hall</h3><span data-i18n="l_f0">Etaj 0</span>
+        <div class="row"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Grand+Hall+Chisinau" data-i18n="l_map">Deschide în Maps</a></div>
+      </article>
+      <article class="glass loc">
+        <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+        <h3>Str. Alecu Russo 15</h3><span data-i18n="l_f6">Etaj 6</span>
+        <div class="row"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Strada+Alecu+Russo+15+Chisinau" data-i18n="l_map2">Deschide în Maps</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col"><a href="#top" class="logo">EPILAS</a><span data-i18n="f_tag">Epilare cu Laser & Remodelare Corporală Premium în Chișinău</span><a class="ig" href="https://www.instagram.com/epilas.moldova?avpt=MWtleWVqdG8zbDRqaw==" target="_blank" rel="noopener" aria-label="Instagram @epilas.moldova"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>
+      <div class="f-col"><a href="tel:+37369154599">069154599</a><span data-i18n="hours">Luni - Duminică: 09:00 - 20:00</span></div>
+      <div class="f-col"><span>Grand Hall, et. 0</span><span>Str. Alecu Russo 15, et. 6</span></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> EPILAS</span><div><button type="button" class="lnk" data-legal="privacy" data-i18n="f_priv">Politica de confidențialitate</button><button type="button" class="lnk" data-legal="terms" data-i18n="f_terms">Termeni și condiții</button></div></div>
+  </div>
+</footer>
+
+
+<div class="lg-ov" id="lgov" role="dialog" aria-modal="true" aria-labelledby="lgt">
+  <div class="glass lg">
+    <div class="lg-h"><div><h3 id="lgt"></h3><small id="lgu"></small></div><button type="button" class="lg-x" id="lgx" aria-label="Close">&times;</button></div>
+    <div class="lg-b" id="lgb" tabindex="0"></div>
+  </div>
+</div>
+
+<script>
+const T={
+ro:{n_serv:"Servicii",n_tech:"Echipament",n_photo:"Fotografii",n_about:"Despre Noi",n_loc:"Locații",n_rev:"Recenzii",n_cta:"Programează-te",
+h_title:"Piele Perfect Fină. Fără Compromisuri.",h_sub:"Epilare cu Laser MEDICTUS ICE & Remodelare Corporală în Chișinău. Peste 10 ani de excelență și mii de paciente fericite.",h_b1:"Rezervă o Consultație",h_b2:"Vezi Lista de Prețuri",h_card:"De ce EPILAS",h_t1:"Rezultat Garantat",h_t2:"Echipament Medictus Ice",h_t3:"Peste 10 Ani Experiență",hours:"Luni - Duminică: 09:00 - 20:00",
+p_title:"Prețuri",p_call:"Sună pentru programare",p_intro:"Prețul final se confirmă la consultație.",p_t1:"Epilare laser",p_t2:"Masaj remodelant",p_f:"Femei",p_m:"Bărbați",p_est:"Estimare",p_book:"Programează această selecție",p_empty:"Alege cel puțin o zonă",p_pack:"Pachet Bikini + Axile: 650 MDL",p_pack_m:"Masaj remodelant: 30 min – 500 MDL, 60 min – 700 MDL",min:"min",
+t_sub:"Epilare definitivă cu răcire instantanee, pentru un tratament fără durere.",t1h:"Răcire ultra-rapidă",t1p:"Pielea este răcită în timpul fiecărui impuls, pentru confort maxim și fără durere.",t2h:"Pentru toate tipurile de piele",t2p:"Parametrii se adaptează pielii tale încă de la consultație.",t3h:"Rezultate din prima ședință",t3p:"Părul devine vizibil mai rar încă după prima ședință.",t4h:"Igienă și siguranță",t4p:"Fiecare cabinet este curățat și dezinfectat înainte de următoarea cliantă.",
+s1:"Ani de activitate",s2:"Cliente mulțumite",s3:"Locații în Chișinău",r_title:"Recenzii",ph_title:"Fotografii",r1:"Aproape nu am simțit nimic, iar după câteva ședințe diferența se vede clar.",r2:"Cabinet curat, program la timp și explicații pe înțelesul meu. Revin cu plăcere.",r3:"Masajul remodelant m-a ajutat să mă relaxez și m-am simțit mai ușoară după fiecare ședință.",
+a_title:"Despre Noi",a_p1:"De peste 10 ani, EPILAS are grijă de frumusețea pielii în Chișinău. Lucrăm cu echipament MEDICTUS ICE și punem accent pe confortul tău: consultație, parametri aleși pentru tine și un tratament fără durere.",a_p2:"Te așteptăm zilnic, în două locații comode din centrul orașului.",
+l_title:"Locații",l_f0:"Etaj 0",l_f6:"Etaj 6",l_map:"Deschide în Maps",l_map2:"Deschide în Maps",f_tag:"Epilare cu Laser & Remodelare Corporală Premium în Chișinău",f_priv:"Politica de confidențialitate",f_terms:"Termeni și condiții",
+
+
+},
+ru:{n_serv:"Услуги",n_tech:"Оборудование",n_photo:"Фотографии",n_about:"О нас",n_loc:"Адреса",n_rev:"Отзывы",n_cta:"Записаться",
+h_title:"Идеально гладкая кожа. Без компромиссов.",h_sub:"Лазерная эпиляция MEDICTUS ICE и моделирование тела в Кишинёве. Более 10 лет безупречной работы и тысячи довольных клиенток.",h_b1:"Записаться на консультацию",h_b2:"Смотреть цены",h_card:"Почему EPILAS",h_t1:"Гарантированный результат",h_t2:"Оборудование Medictus Ice",h_t3:"Более 10 лет опыта",hours:"Пн - Вс: 09:00 - 20:00",
+p_title:"Цены",p_call:"Позвонить для записи",p_intro:"Окончательная цена подтверждается на консультации.",p_t1:"Лазерная эпиляция",p_t2:"Моделирующий массаж",p_f:"Женщины",p_m:"Мужчины",p_est:"Оценка",p_book:"Записаться с этим выбором",p_empty:"Выберите хотя бы одну зону",p_pack:"Пакет Бикини + Подмышки: 650 MDL",p_pack_m:"Моделирующий массаж: 30 мин – 500 MDL, 60 мин – 700 MDL",min:"мин",
+t_sub:"Безболезненная лазерная эпиляция с мгновенным охлаждением кожи.",t1h:"Сверхбыстрое охлаждение",t1p:"Кожа охлаждается во время каждого импульса — максимум комфорта, без боли.",t2h:"Для всех типов кожи",t2p:"Параметры подбираются под вашу кожу уже на консультации.",t3h:"Результат с первого сеанса",t3p:"Волосы становятся заметно реже уже после первого сеанса.",t4h:"Гигиена и безопасность",t4p:"Каждый кабинет убирается и дезинфицируется перед приходом следующей клиентки.",
+s1:"Лет опыта",s2:"Довольных клиенток",s3:"Адреса в Кишинёве",r_title:"Отзывы",ph_title:"Фотографии",r1:"Почти ничего не почувствовала, а после нескольких сеансов разница хорошо заметна.",r2:"Чистый кабинет, приём вовремя и понятные объяснения. С удовольствием вернусь.",r3:"Моделирующий массаж помог расслабиться, после каждого сеанса чувствую лёгкость.",
+a_title:"О нас",a_p1:"Более 10 лет EPILAS заботится о красоте кожи в Кишинёве. Мы работаем на оборудовании MEDICTUS ICE и ставим на первое место ваш комфорт: консультация, параметры под вас и процедура без боли.",a_p2:"Ждём вас каждый день по двум удобным адресам в центре города.",
+l_title:"Адреса",l_f0:"Этаж 0",l_f6:"Этаж 6",l_map:"Открыть на карте",l_map2:"Открыть на карте",f_tag:"Лазерная эпиляция и моделирование тела премиум-класса в Кишинёве",f_priv:"Политика конфиденциальности",f_terms:"Условия использования",
+
+
+}
+};
+const Z={
+ f:[["ax",{ro:"Axile",ru:"Подмышки"},250],["bk",{ro:"Bikini complet",ru:"Глубокое бикини"},400],["lg",{ro:"Picioare complet",ru:"Ноги полностью"},700],["hl",{ro:"Jumătate de picioare",ru:"Ноги до колена"},400],["ar",{ro:"Brațe",ru:"Руки"},350],["fc",{ro:"Față",ru:"Лицо"},300],["lp",{ro:"Buză superioară",ru:"Верхняя губа"},100]],
+ m:[["ch",{ro:"Piept",ru:"Грудь"},450],["bc",{ro:"Spate",ru:"Спина"},600],["ab",{ro:"Abdomen",ru:"Живот"},300],["ax",{ro:"Axile",ru:"Подмышки"},300],["ar",{ro:"Brațe",ru:"Руки"},500],["lg",{ro:"Picioare",ru:"Ноги"},800]]
+};
+const MS=[["m30",30,500],["m60",60,700]];
+let lang='ro',cat='laser',gen='f';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const t=k=>T[lang][k]||k;
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  renderCalc();
+}
+function renderCalc(){
+  $('#gender').style.display=cat==='laser'?'flex':'none';
+  const rows=cat==='laser'?Z[gen].map(z=>[z[1][lang],z[2]+' MDL']):MS.map(m=>[m[1]+' '+t('min'),m[2]+' MDL']);
+  $('#zones').innerHTML=rows.map(r=>`<div class="zone"><span class="nm">${r[0]}</span><span class="p">${r[1]}</span></div>`).join('');
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));renderCalc()}));
+$$('#gender button').forEach(b=>b.addEventListener('click',()=>{gen=b.dataset.g;$$('#gender button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCalc()}));
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;applyLang()}));
+
+/* nav */
+const burger=$('#burger'),links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+/* ripple */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
+  d.className='ripple';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.appendChild(d);setTimeout(()=>d.remove(),600);
+});
+
+/* locations */
+/* counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,to=+el.dataset.count,suf=el.dataset.suffix,t0=performance.now();
+  (function f(n){const k=Math.min((n-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent=v.toLocaleString('ro-RO')+(k===1?suf:'');if(k<1)requestAnimationFrame(f)})(t0);
+}),{threshold:.6});
+$$('[data-count]').forEach(el=>io.observe(el));
+
+
+const LEGAL={
+ro:{
+ upd:"Ultima actualizare: decembrie 2026",
+ privacy:{title:"Politica de confidențialitate",html:`
+<p>Această politică explică ce date prelucrează EPILAS (clinică de epilare cu laser și remodelare corporală, Chișinău, Republica Moldova) atunci când vizitezi acest site sau ne contactezi telefonic.</p>
+<h4>1. Operatorul datelor</h4>
+<p>EPILAS, cu locațiile: Grand Hall, et. 0 și str. Alecu Russo 15, et. 6, Chișinău. Telefon: <a href="tel:+37369154599">069154599</a>.</p>
+<h4>2. Ce date prelucrăm</h4>
+<ul>
+<li><b>Programări telefonice:</b> numele tău, numărul de telefon, serviciul dorit, data și ora programării.</li>
+<li><b>La consultație și în timpul serviciilor:</b> informațiile pe care ni le comunici despre starea pielii și sănătatea ta, necesare pentru a efectua procedura în siguranță (de exemplu contraindicații).</li>
+<li><b>Site-ul:</b> nu conține formulare și nu colectează datele tale prin ele. Site-ul nu setează cookie-uri proprii și nu folosește instrumente de publicitate.</li>
+</ul>
+<h4>3. Scopurile prelucrării</h4>
+<ul>
+<li>stabilirea, confirmarea și modificarea programărilor;</li>
+<li>efectuarea în siguranță a serviciilor solicitate;</li>
+<li>răspunsul la întrebările tale;</li>
+<li>respectarea obligațiilor legale.</li>
+</ul>
+<h4>4. Temeiul prelucrării</h4>
+<p>Prelucrăm datele pe baza consimțământului tău (când ne suni sau ne comunici datele), a executării serviciului solicitat și a obligațiilor prevăzute de legislația Republicii Moldova.</p>
+<h4>5. Servicii externe folosite de site</h4>
+<ul>
+<li><b>Google Fonts:</b> fonturile paginii se încarcă de la Google, deci adresa ta IP poate fi transmisă către Google.</li>
+<li><b>Google Maps:</b> dacă apeși „Deschide în Maps”, vei fi dus pe site-ul Google Maps, care are propria politică de confidențialitate.</li>
+<li><b>Instagram:</b> linkul din footer te duce pe Instagram, care are propria politică de confidențialitate.</li>
+</ul>
+<h4>6. Cui transmitem datele</h4>
+<p>Nu vindem și nu transmitem datele tale către terți, cu excepția cazurilor în care legea ne obligă sau a furnizorilor care ne ajută să organizăm activitatea (de exemplu un sistem de programări), sub obligația de confidențialitate.</p>
+<h4>7. Cât păstrăm datele</h4>
+<p>Păstrăm datele doar cât este necesar scopurilor de mai sus sau cât cere legea.</p>
+<h4>8. Drepturile tale</h4>
+<p>Conform legislației Republicii Moldova privind protecția datelor cu caracter personal, ai dreptul să:</p>
+<ul>
+<li>afli ce date despre tine prelucrăm și să primești o copie;</li>
+<li>ceri corectarea sau ștergerea datelor;</li>
+<li>ceri restricționarea prelucrării sau să te opui acesteia;</li>
+<li>îți retragi consimțământul în orice moment;</li>
+<li>depui o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal.</li>
+</ul>
+<p>Pentru orice cerere, sună-ne la <a href="tel:+37369154599">069154599</a> sau scrie-ne pe Instagram: <a href="https://instagram.com/epilas.moldova" target="_blank" rel="noopener">@epilas.moldova</a>.</p>
+<h4>9. Modificări</h4>
+<p>Putem actualiza această politică. Versiunea curentă este cea publicată pe această pagină.</p>`},
+ terms:{title:"Termeni și condiții",html:`
+<p>Prin utilizarea acestui site și prin programarea la EPILAS ești de acord cu termenii de mai jos.</p>
+<h4>1. Despre site</h4>
+<p>Site-ul are caracter informativ: prezintă serviciile, prețurile, echipamentul și locațiile EPILAS. Informațiile nu înlocuiesc consultația cu specialistul.</p>
+<h4>2. Programări</h4>
+<ul>
+<li>Programările se fac <b>doar telefonic</b>, la numărul <a href="tel:+37369154599">069154599</a>.</li>
+<li>Programarea este confirmată după ce stabilim împreună serviciul, locația, data și ora.</li>
+<li>Locațiile noastre: Grand Hall, et. 0 și str. Alecu Russo 15, et. 6, Chișinău.</li>
+</ul>
+<h4>3. Modificarea sau anularea programării</h4>
+<p>Dacă nu poți ajunge, te rugăm să ne suni din timp, ca să putem oferi ora altei persoane. Dacă întârzii, ședința poate fi scurtată pentru a nu afecta programările următoare.</p>
+<h4>4. Prețuri</h4>
+<ul>
+<li>Prețurile de pe site sunt exprimate în lei moldovenești (MDL) și au caracter orientativ.</li>
+<li>Prețul final se confirmă la consultație, în funcție de zonele alese și de serviciul solicitat.</li>
+<li>Ne rezervăm dreptul de a actualiza prețurile; programările deja confirmate nu sunt afectate.</li>
+</ul>
+<h4>5. Sănătatea ta și contraindicațiile</h4>
+<ul>
+<li>Înainte de procedură, anunță-ne despre starea ta de sănătate, medicamentele pe care le iei, sarcină sau alăptare, afecțiuni ale pielii, bronzul recent sau alte situații relevante.</li>
+<li>Pentru unele situații, specialistul poate amâna sau refuza procedura, pentru siguranța ta.</li>
+<li>Urmează recomandările primite înainte și după procedură.</li>
+</ul>
+<h4>6. Rezultate</h4>
+<p>Rezultatele epilării cu laser și ale masajului remodelant diferă de la o persoană la alta, în funcție de tipul pielii, al părului și de respectarea recomandărilor. Numărul de ședințe necesare se stabilește la consultație.</p>
+<h4>7. Proprietate intelectuală</h4>
+<p>Textele, denumirea EPILAS, logo-ul și imaginile de pe site aparțin EPILAS și nu pot fi copiate sau folosite fără acordul nostru.</p>
+<h4>8. Linkuri externe</h4>
+<p>Site-ul conține linkuri către Google Maps și Instagram. Nu răspundem pentru conținutul sau politicile acestor site-uri.</p>
+<h4>9. Date personale</h4>
+<p>Modul în care prelucrăm datele tale este descris în Politica de confidențialitate.</p>
+<h4>10. Legea aplicabilă</h4>
+<p>Acești termeni sunt guvernați de legislația Republicii Moldova.</p>
+<h4>11. Contact</h4>
+<p>Telefon: <a href="tel:+37369154599">069154599</a> · Instagram: <a href="https://instagram.com/epilas.moldova" target="_blank" rel="noopener">@epilas.moldova</a></p>`}
+},
+ru:{
+ upd:"Последнее обновление: декабрь 2026",
+ privacy:{title:"Политика конфиденциальности",html:`
+<p>Эта политика объясняет, какие данные обрабатывает EPILAS (клиника лазерной эпиляции и моделирования тела, Кишинёв, Республика Молдова), когда вы посещаете сайт или звоните нам.</p>
+<h4>1. Оператор данных</h4>
+<p>EPILAS, адреса: Grand Hall, этаж 0 и ул. Алеку Руссо 15, этаж 6, Кишинёв. Телефон: <a href="tel:+37369154599">069154599</a>.</p>
+<h4>2. Какие данные мы обрабатываем</h4>
+<ul>
+<li><b>Запись по телефону:</b> ваше имя, номер телефона, желаемая услуга, дата и время записи.</li>
+<li><b>На консультации и во время услуг:</b> сведения о состоянии кожи и здоровья, которые вы нам сообщаете и которые нужны для безопасного проведения процедуры (например, противопоказания).</li>
+<li><b>Сайт:</b> на сайте нет форм, и он не собирает ваши данные через них. Сайт не устанавливает собственные файлы cookie и не использует рекламные инструменты.</li>
+</ul>
+<h4>3. Цели обработки</h4>
+<ul>
+<li>назначение, подтверждение и изменение записи;</li>
+<li>безопасное оказание выбранных услуг;</li>
+<li>ответы на ваши вопросы;</li>
+<li>выполнение требований закона.</li>
+</ul>
+<h4>4. Основание обработки</h4>
+<p>Мы обрабатываем данные на основании вашего согласия (когда вы звоните или сообщаете данные), для оказания запрошенной услуги и для исполнения обязанностей, установленных законодательством Республики Молдова.</p>
+<h4>5. Внешние сервисы на сайте</h4>
+<ul>
+<li><b>Google Fonts:</b> шрифты страницы загружаются с серверов Google, поэтому ваш IP-адрес может передаваться Google.</li>
+<li><b>Google Maps:</b> по кнопке «Открыть на карте» вы переходите на сайт Google Maps с его собственной политикой конфиденциальности.</li>
+<li><b>Instagram:</b> ссылка в подвале ведёт на Instagram с его собственной политикой конфиденциальности.</li>
+</ul>
+<h4>6. Кому мы передаём данные</h4>
+<p>Мы не продаём и не передаём ваши данные третьим лицам, кроме случаев, когда этого требует закон, и поставщиков, помогающих организовать работу (например, система записи), которые обязаны соблюдать конфиденциальность.</p>
+<h4>7. Сколько мы храним данные</h4>
+<p>Мы храним данные только столько, сколько нужно для указанных целей или сколько требует закон.</p>
+<h4>8. Ваши права</h4>
+<p>Согласно законодательству Республики Молдова о защите персональных данных, вы вправе:</p>
+<ul>
+<li>узнать, какие данные о вас мы обрабатываем, и получить их копию;</li>
+<li>потребовать исправления или удаления данных;</li>
+<li>потребовать ограничения обработки или возразить против неё;</li>
+<li>в любой момент отозвать согласие;</li>
+<li>подать жалобу в Национальный центр по защите персональных данных.</li>
+</ul>
+<p>По любым запросам звоните <a href="tel:+37369154599">069154599</a> или пишите в Instagram: <a href="https://instagram.com/epilas.moldova" target="_blank" rel="noopener">@epilas.moldova</a>.</p>
+<h4>9. Изменения</h4>
+<p>Мы можем обновлять эту политику. Действует версия, опубликованная на этой странице.</p>`},
+ terms:{title:"Условия использования",html:`
+<p>Пользуясь сайтом и записываясь в EPILAS, вы соглашаетесь с условиями ниже.</p>
+<h4>1. О сайте</h4>
+<p>Сайт носит информационный характер: он представляет услуги, цены, оборудование и адреса EPILAS. Информация не заменяет консультацию специалиста.</p>
+<h4>2. Запись</h4>
+<ul>
+<li>Запись проводится <b>только по телефону</b>: <a href="tel:+37369154599">069154599</a>.</li>
+<li>Запись считается подтверждённой, когда мы вместе согласовали услугу, адрес, дату и время.</li>
+<li>Наши адреса: Grand Hall, этаж 0 и ул. Алеку Руссо 15, этаж 6, Кишинёв.</li>
+</ul>
+<h4>3. Изменение или отмена записи</h4>
+<p>Если вы не можете прийти, пожалуйста, позвоните заранее, чтобы мы могли предложить время другому клиенту. При опоздании сеанс может быть сокращён, чтобы не сдвигать следующие записи.</p>
+<h4>4. Цены</h4>
+<ul>
+<li>Цены на сайте указаны в молдавских леях (MDL) и являются ориентировочными.</li>
+<li>Окончательная цена подтверждается на консультации в зависимости от выбранных зон и услуги.</li>
+<li>Мы вправе обновлять цены; уже подтверждённые записи это не затрагивает.</li>
+</ul>
+<h4>5. Ваше здоровье и противопоказания</h4>
+<ul>
+<li>Перед процедурой сообщите нам о состоянии здоровья, принимаемых лекарствах, беременности или кормлении грудью, заболеваниях кожи, недавнем загаре и других важных обстоятельствах.</li>
+<li>В некоторых случаях специалист может перенести процедуру или отказать в ней ради вашей безопасности.</li>
+<li>Следуйте рекомендациям до и после процедуры.</li>
+</ul>
+<h4>6. Результаты</h4>
+<p>Результаты лазерной эпиляции и моделирующего массажа индивидуальны и зависят от типа кожи и волос и от соблюдения рекомендаций. Необходимое число сеансов определяется на консультации.</p>
+<h4>7. Интеллектуальная собственность</h4>
+<p>Тексты, название EPILAS, логотип и изображения на сайте принадлежат EPILAS и не могут копироваться или использоваться без нашего согласия.</p>
+<h4>8. Внешние ссылки</h4>
+<p>На сайте есть ссылки на Google Maps и Instagram. Мы не отвечаем за содержание и политику этих сайтов.</p>
+<h4>9. Персональные данные</h4>
+<p>Порядок обработки ваших данных описан в Политике конфиденциальности.</p>
+<h4>10. Применимое право</h4>
+<p>К этим условиям применяется законодательство Республики Молдова.</p>
+<h4>11. Контакты</h4>
+<p>Телефон: <a href="tel:+37369154599">069154599</a> · Instagram: <a href="https://instagram.com/epilas.moldova" target="_blank" rel="noopener">@epilas.moldova</a></p>`}
+}};
+const lgov=$('#lgov');let lgFrom=null;
+function openLegal(k,btn){
+  const d=LEGAL[lang][k];
+  $('#lgt').textContent=d.title;$('#lgu').textContent=LEGAL[lang].upd;$('#lgb').innerHTML=d.html;$('#lgb').scrollTop=0;
+  lgFrom=btn;lgov.classList.add('open');document.body.style.overflow='hidden';$('#lgx').focus();
+}
+function closeLegal(){lgov.classList.remove('open');document.body.style.overflow='';if(lgFrom)lgFrom.focus()}
+$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>openLegal(b.dataset.legal,b)));
+$('#lgx').addEventListener('click',closeLegal);
+lgov.addEventListener('click',e=>{if(e.target===lgov)closeLegal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lgov.classList.contains('open'))closeLegal()});
+$('#yr').textContent=new Date().getFullYear();
+applyLang();
+</script>
+</body>
+</html>
